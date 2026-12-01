@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "bongocathud",
-	"version": "1.0.0",
+	"version": "${version}",
 	"name": "Bongo Cat",
 	"description": "A highly customizable Bongo Cat overlay for Minecraft.",
 	"authors": [
@@ -23,9 +23,12 @@
 	},
 	"depends": {
 		"fabricloader": ">=0.15.0",
-		"minecraft": ">=1.21",
-		"java": ">=21",
+		"minecraft": "${mcDep}",
+		"java": "${javaDep}",
 		"fabric-api": "*",
 		"cloth-config2": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
 	}
 }

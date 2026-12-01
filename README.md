@@ -1,17 +1,21 @@
-# 🐾 BongoHUD (Bonjo Cat)
+# Bongo Cat
 
-Bring the legendary Bongo Cat to your Minecraft HUD! **BongoHUD** is a performance-oriented Fabric mod that translates your real-time inputs into reactive animations.
+A client-side Fabric HUD overlay. The cat's paws react to keyboard and mouse input; use the HUD editor to move and scale it.
 
-## ✨ Features
-* **Dynamic Input Tracking:** Paws react instantly to keys and mouse clicks.
-* **Built-in HUD Editor:** Click and drag the cat anywhere on your screen.
-* **Mod Menu Support:** Easy in-game configuration.
-* **Deep Customization:** Swap skins and adjust animation speed.
+## Supported versions
 
-## 🛠️ Requirements
-* [Fabric API](https://modrinth.com/mod/fabric-api)
-* [Mod Menu](https://modrinth.com/mod/modmenu)
-* [Cloth Config](https://modrinth.com/mod/cloth-config)
+Minecraft 1.21, 1.21.1–1.21.11, and 26.1–26.3.
 
-## 🤝 Contributing
-Pull requests are welcome! Open an issue first to discuss major changes.
+Requires Fabric Loader, Fabric API, and Cloth Config. Mod Menu is optional and adds the settings screen.
+
+Press **K** to open the HUD editor. Open the mod's settings from Mod Menu to adjust strike speed and HUD scale.
+
+## Build
+
+Build a version node with Gradle, for example:
+
+```text
+./gradlew :1.21.11-fabric:build
+```
+
+Replace `1.21.11-fabric` with another supported node, such as `26.3-fabric`. The jar is written to that node's `build/libs` directory.

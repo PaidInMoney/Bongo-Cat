@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 PaidInMoney
+//
+// SPDX-License-Identifier: GPL-3.0-only
+
 package com.bongo.config;
 
 import net.fabricmc.loader.api.FabricLoader;
@@ -37,9 +41,11 @@ public class ModConfig {
         } else {
             save();
         }
+        clamp();
     }
 
     public static void save() {
+        clamp();
         try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
             JsonObject json = new JsonObject();
             json.addProperty("hudX", hudX);
@@ -50,5 +56,41 @@ public class ModConfig {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    /** Keep every value sane so the HUD can never render at an invalid scale or negative position. */
+    public static void clamp() {
+        hudX = Float.isFinite(hudX) ? Math.max(0.0f, hudX) : 0.0f;
+        hudY = Float.isFinite(hudY) ? Math.max(0.0f, hudY) : 0.0f;
+        hudScale = Float.isFinite(hudScale) ? Math.clamp(hudScale, 0.2f, 4.0f) : 1.0f;
+        if (strikeSpeedMs < 10)
+            strikeSpeedMs = 10;
+        if (strikeSpeedMs > 2000)
+            strikeSpeedMs = 2000;
+    }
+
+    /**
+     * Converts pre-1.0 configs that stored absolute pixels back to fractions of the free screen
+     * space. Returns {@code true} when something changed and should be saved.
+     */
+    public static boolean normalize(int screenWidth, int screenHeight) {
+        boolean changed = false;
+        if (hudX > 1.0f) {
+            hudX = Math.min(1.0f, hudX / Math.max(1, screenWidth));
+            changed = true;
+        }
+        if (hudY > 1.0f) {
+            hudY = Math.min(1.0f, hudY / Math.max(1, screenHeight));
+            changed = true;
+        }
+        if (hudX < 0.0f) {
+            hudX = 0.0f;
+            changed = true;
+        }
+        if (hudY < 0.0f) {
+            hudY = 0.0f;
+            changed = true;
+        }
+        return changed;
     }
 }
